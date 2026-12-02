@@ -14,6 +14,8 @@ This codebook was used to write my augmented data in jupter which I stored in fo
 
 
 Data:
+All the data can be found inside the google drive link in the data file. It was too large to upload to github.
+
 The data is in the zip files Language_Data_2 and IAM. Language_Data_2 has all of my my original data in the Latin Words and Mandarin Characters folders. It also has my augmented data which was saved to Augmented Latin and Augmented Mandarin with my Augment_Data code file. 
 
 These folder titled chinese data has the CASIA data from Liu, C.L. & Yin, F. (2020). CASIA Online and Offline Chinese Handwriting Databases. NLPR. https://nlpr.ia.ac.cn/databases/handwriting/Download.htm
