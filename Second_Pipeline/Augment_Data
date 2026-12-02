@@ -1,0 +1,104 @@
+#augment data
+#adapted from https://medium.com/data-science/effective-data-augmentation-for-ocr-8013080aa9fa
+def augment_img(img):
+  
+  img = np.asarray(img)     #convert to numpy for opencv
+
+  # morphological alterations
+  kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(3,3))
+    
+  if random.randint(1, 4) == 1:
+    #randomly thickens lines
+    img = cv2.erode(img, kernel, iterations=1)
+  if random.randint(1, 5) == 1:
+    #randomly thins lines
+    img = cv2.dilate(img, kernel,iterations=1)
+  
+  transform = A.Compose([
+      A.OneOf([
+      A.OneOf([A.RandomShadow(p=.5),
+            A.ShiftScaleRotate(shift_limit=0.1, scale_limit=0, rotate_limit=8, border_mode=cv2.BORDER_CONSTANT, value=(255,255,255),p=.3),
+            A.ShiftScaleRotate(shift_limit=0.02, scale_limit=0.3, rotate_limit=10, border_mode=cv2.BORDER_CONSTANT, value=(255,255,255),p=.8) 
+         ], p=0.2),
+        
+        A.OneOf([A.RandomShadow(p=.2),
+            A.ShiftScaleRotate(shift_limit=.3, scale_limit=0.4, rotate_limit=4, border_mode=cv2.BORDER_CONSTANT, value=(255,255,255),p=.3),
+            A.ShiftScaleRotate(shift_limit=0.1, scale_limit=.1, rotate_limit=10, border_mode=cv2.BORDER_CONSTANT, value=(255,255,255),p=.7),
+            A.Affine(shear=random.randint(-5, 5),mode=cv2.BORDER_CONSTANT, cval=(255,255,255), p=1)    
+         ], p=1)
+  ])])
+  img = transform(image=img)['image']  
+  return img
+
+#remove everything from the image except for the text.
+def gray_scale(img):
+    for i in range(len(img)):
+        #print(img[i])
+        for j in range(len(img[i])):
+            R = img[i][j][0]
+            G = img[i][j][1]
+            B = img[i][j][2]
+            if R>=0 and R <= 200 and G>=0 and G <= 200 and B>=0 and B <= 250: #ranges for writing color
+                pass
+            else: #247 246 233 is general background color
+                img[i][j] = (0.299 * 247) + (0.587 * 246) + (0.114 *233) #general background color
+    return img
+
+data = []
+
+input_dir = r"/Users/vantreasewilson/Desktop/atomCodeDocs/Minerva/CS156/2nd_Pipeline/Language_Data_2"
+categories = ['Latin_Words', 'Mandarin_Characters']
+
+#set to output directory to deposit augmented data
+output_dir = r"/Users/vantreasewilson/Desktop/atomCodeDocs/Minerva/CS156/2nd_Pipeline/Language_Data_2/Augmented_Mandarin"
+
+def make_aug_data_set():
+    for file in os.listdir(os.path.join(input_dir, categories[1])):
+
+
+        img_path = os.path.join(input_dir, categories[1], file)
+        #print("1")
+
+        #skip non photo images
+        if file == ".DS_Store" or file == ".ipynb_checkpoints":
+            continue
+        
+        img = imread(img_path)
+        img = gray_scale(img)
+        data.append(augment_img(img))
+
+        for i in range(20):
+            output_path = os.path.join(output_dir, f"{i}.{file}")
+            cv2.imwrite(output_path, augment_img(img))
+            
+make_aug_data_set()
+
+#example image
+img_path = r"/Users/vantreasewilson/Desktop/atomCodeDocs/Minerva/CS156/2nd_Pipeline/Language_Data_2/Latin_Words/agua.png"
+
+img = imread(img_path)
+
+plt.imshow(img)
+
+#grey scale example
+plt.imshow(gray_scale(img))
+
+cols = 4
+rows = math.ceil(20 / cols)
+
+random.shuffle(data)
+
+# Create the grid
+fig, axes = plt.subplots(rows, cols, figsize=(12, 3 * rows))
+
+# Flatten axes into a 1D array so you can loop easily
+axes = axes.flatten()
+
+for i, ax in enumerate(axes):
+  if i < 20:
+    ax.imshow(data[i])
+    ax.set_title(f"Image {i+1}")
+  ax.axis("off")  # Hides ticks and frames (also hides empty grid slots)
+
+plt.tight_layout()
+plt.show()
