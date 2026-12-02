@@ -1,22 +1,19 @@
 Find all code, supporting data, and models used in my second assignment. All paths included are unique to my computer and would need to be updated for anyone who is adapting it.
 
-Model Code
 
+Model Code:
 Qianfan and Nueral_Nework are my two main models with are both uploaded from my jupyter notebook and recreated in github code since the upload was very slow
 
 
-Saved Models
-
+Saved Models:
 All the models I trained are in the models folder.
 
 
-Augment_Data
-
+Augment_Data:
 This codebook was used to write my augmented data in jupter which I stored in folders and have uploaded to the Language_Data_2 folder. All paths would need to be changed for this code to work on yoru device.
 
 
 Data:
-
 The data is in the zip files Language_Data_2 and IAM. Language_Data_2 has all of my my original data in the Latin Words and Mandarin Characters folders. It also has my augmented data which was saved to Augmented Latin and Augmented Mandarin with my Augment_Data code file. 
 
 These folder titled chinese data has the CASIA data from Liu, C.L. & Yin, F. (2020). CASIA Online and Offline Chinese Handwriting Databases. NLPR. https://nlpr.ia.ac.cn/databases/handwriting/Download.htm
